@@ -13,24 +13,26 @@ import com.codeway.daoTemplate.utils.TemplateDataSource;
 public class MyDataSource  implements TemplateDataSource{
 
 	
-	@Override
-	public Connection getConnection() throws Exception {
+	private static final String URL = "jdbc:mysql://localhost:3306/ets_mbg?zeroDateTimeBehavior=convertToNull";
+    private static final String USER = "root"; // Sesuaikan dengan DB Anda
+    private static final String PASS = "";     // Sesuaikan dengan DB Anda
 
-		Class.forName("com.mysql.jdbc.Driver");
-		return DriverManager.getConnection("jdbc:mysql://localhost:3306/testdb?zeroDateTimeBehavior=convertToNull",
-    		  "root","root");
-	}
+    @Override
+    public Connection getConnection() throws Exception {
+        // Memuat driver MySQL (pastikan mysql-connector-java ada di dependency)
+        Class.forName("com.mysql.cj.jdbc.Driver"); 
+        return DriverManager.getConnection(URL, USER, PASS);
+    }
 
-	@Override
-	public void closeConnection(Connection con) {
-		
-		if(con !=null)
-			try {
-				con.close();
-			} catch (SQLException e) {
-				e.printStackTrace();
-			}
-		
-	}
+    @Override
+    public void closeConnection(Connection con) {
+        if (con != null) {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
 }
